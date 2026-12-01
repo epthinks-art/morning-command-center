@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KrewFlo Command Center</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F6F4EF;--card:#fff;--ink:#111C24;--mut:#5E6A73;--faint:#8B979F;--line:#ECE8DF;--acc:#B94A1B;--acc2:#9E3E15;--tint:rgba(185,74,27,.08);--navy:#111C24;--green:#1D6A55;--sh:0 1px 2px rgba(17,28,36,.04),0 8px 24px rgba(17,28,36,.05)}
+:root[data-theme=dark]{--bg:#111C24;--card:#182630;--ink:#F6F4EF;--mut:#A9B4BB;--faint:#7C8A93;--line:#25343F;--acc:#E07A4A;--acc2:#E9A27F;--tint:rgba(224,122,74,.12);--navy:#8FA3B0;--green:#4FB596;--sh:0 1px 2px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 56px}
+h2{font:600 19px/1.2 'Bricolage Grotesque',sans-serif;margin:0}
+.banner{background:var(--tint);color:var(--acc);text-align:center;font-size:13px;font-weight:500;padding:6px 12px}
+header{display:flex;align-items:center;gap:16px;padding:18px 0 14px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;gap:2px}.logo b{font:800 22px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:28px;align-items:start;padding:8px 0 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}.date{display:flex;flex-direction:column;line-height:1.2}.date strong{font:700 30px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.date span{font-size:12.5px;color:var(--faint);margin-top:6px}.hq{margin:0;font-size:14px;color:var(--mut);line-height:1.45}.hq blockquote{margin:4px 0 0;font:500 16px/1.4 'Bricolage Grotesque',sans-serif;color:var(--ink)}.hq figcaption{font-size:12.5px;color:var(--faint);margin-top:3px}.hq b{display:block;margin-top:4px;font:500 16px/1.4 'Bricolage Grotesque',sans-serif;color:var(--ink)}.hq p{margin:2px 0 0}
+.tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mut)}.ib:hover{background:var(--tint);color:var(--acc)}
+.search{display:none;width:220px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;outline:none}.search.on{display:block}.search:focus{border-color:var(--acc)}
+.summary{color:var(--mut);font-size:14.5px;margin:4px 0 24px}.summary a:hover{color:var(--acc)}.summary i{font-style:normal;color:var(--faint);margin:0 8px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);border:1px solid var(--line);padding:26px}
+.row{display:grid;gap:24px;margin-bottom:24px}.top{grid-template-columns:1.9fr 1fr}.main{grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;align-items:start}.main #cal{grid-column:2;grid-row:1/span 2}.main #emails{grid-column:1;grid-row:1}.main #todos{grid-column:1;grid-row:2}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}.head small{color:var(--faint);font-size:12.5px}
+.eyebrow{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.filters{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px}.filters button{font-size:13px;color:var(--faint);padding:4px 0;border-bottom:2px solid transparent;min-height:28px}.filters button.on,.filters button:hover{color:var(--ink);border-color:var(--acc)}
+ul{list-style:none;margin:0;padding:0}
+.news li{padding:13px 0;border-top:1px solid var(--line)}.news li:first-child{border-top:0}.news .t{font-weight:500;line-height:1.4}.news .s{color:var(--mut);font-size:14px;margin-top:2px}.news .m{font-size:12.5px;color:var(--faint);margin-top:4px;display:flex;gap:10px}.news .m a{color:var(--acc)}.news .m a:hover{text-decoration:underline}
+.linkbtn{color:var(--acc);font-size:13.5px;margin-top:8px;min-height:32px}.linkbtn:hover{text-decoration:underline}
+.temp{font:600 54px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}.wx-s{color:var(--mut);margin:4px 0 12px}
+.alert{background:var(--tint);color:var(--ink);border-left:3px solid var(--acc);border-radius:8px;padding:8px 12px;font-size:13.5px;margin-bottom:8px}.alert b{color:var(--acc);font-weight:600}
+.days li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.days span:nth-child(2){color:var(--mut);flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.days b{font-weight:600;min-width:34px;text-align:right}
+.tabs{display:flex;gap:6px 18px;border-bottom:1px solid var(--line);margin-bottom:4px;flex-wrap:wrap}.tabs button{padding:8px 0;font-size:14px;color:var(--faint);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:40px}.tabs button.on{color:var(--ink);border-color:var(--acc);font-weight:500}.tabs em{font:500 11px 'IBM Plex Mono',monospace;font-style:normal;margin-left:4px;color:var(--faint)}
+.mail a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.mail a:hover .sub{color:var(--acc)}.mail .top1{display:flex;justify-content:space-between;gap:10px}.mail b{font-weight:600}.mail .age{font-size:12.5px;color:var(--faint);white-space:nowrap}.mail .sub{font-size:15px}.mail .sum{font-size:13.5px;color:var(--mut);margin-top:1px}
+.empty{color:var(--faint);padding:22px 0;font-size:14.5px}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 6px}.bar span{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}.prog{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.todo input{position:absolute;opacity:0}
+.todo .box{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--faint);flex:none;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+.todo input:checked+.box{background:var(--acc);border-color:var(--acc)}.todo input:checked+.box::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:focus-visible+.box{outline:2px solid var(--acc);outline-offset:2px}
+.todo label{display:flex;gap:12px;flex:1;cursor:pointer;min-height:26px}.todo .tx{flex:1}.todo .ti{display:block;font-size:12.5px;color:var(--faint)}.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block;margin-right:7px;vertical-align:middle}
+.todo.done .tx>span:first-child{text-decoration:line-through;color:var(--faint)}.todo a.go{color:var(--faint);font-size:13px}.todo a.go:hover{color:var(--acc)}
+.tl{position:relative;margin-left:44px}.hr{position:absolute;left:-44px;right:0;border-top:1px solid var(--line);font:500 10.5px 'IBM Plex Mono',monospace;color:var(--faint)}.hr span{position:absolute;top:-8px;left:0;background:var(--card);padding-right:6px}
+.ev{position:absolute;border-radius:8px;padding:4px 8px;font-size:13px;line-height:1.3;overflow:hidden;border-left:3px solid var(--acc);background:var(--tint);min-height:30px}
+.ev.personal{border-color:var(--navy);background:rgba(127,150,165,.14)}.ev.ai{border-color:var(--green);background:rgba(29,106,85,.1)}
+.ev b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev small{color:var(--mut);font-size:11.5px}.ev.tight b,.ev.tight small{display:inline}.ev.tight small{margin-left:6px}
+.ev:hover{overflow:visible;z-index:5;box-shadow:var(--sh);background:var(--card)}.ev:hover b{white-space:normal}
+.now{position:absolute;left:-6px;right:0;border-top:2px solid var(--acc);z-index:4;pointer-events:none}.now::before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.agenda{display:none}.ag{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.ag .tm{width:92px;flex:none;font-size:13px;color:var(--mut)}.ag.cur .tm{color:var(--acc);font-weight:600}.ag small{display:block;color:var(--faint);font-size:12.5px}
+.allday{font-size:13.5px;color:var(--mut);margin-bottom:10px}.sub2{margin-top:22px}.sub2 h3{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
+.sub2 li{display:flex;gap:14px;padding:7px 0;font-size:14px;border-top:1px solid var(--line)}.sub2 li span:first-child{width:92px;flex:none;color:var(--mut);font-size:13px}
+details{border-top:1px solid var(--line);padding:4px 0}details>summary{list-style:none;cursor:pointer;padding:14px 0;display:flex;align-items:center;gap:10px;font:600 16px 'Bricolage Grotesque',sans-serif;min-height:48px}
+details>summary::-webkit-details-marker{display:none}details>summary::after{content:"";width:7px;height:7px;border:solid var(--faint);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-left:auto;transition:transform .15s}details[open]>summary::after{transform:rotate(-135deg)}
+summary small{font:500 12px 'IBM Plex Mono',monospace;color:var(--faint)}
+.still{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.still p{margin:0;font-size:14px}.still p small{display:block;color:var(--faint);font-size:12.5px}
+.still .acts{display:flex;gap:4px;flex:none}.still .acts button{color:var(--acc);font-size:13.5px;padding:8px 10px;min-height:40px}.still .acts button:hover{text-decoration:underline}
+.fin li{padding:6px 0;color:var(--mut);font-size:14.5px}.fin li::before{content:"✓";color:var(--green);margin-right:10px}
+
+footer{margin-top:36px;color:var(--faint);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}footer button{color:var(--acc)}
+.help{position:fixed;right:20px;bottom:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:14px;padding:16px 20px;font-size:13.5px;z-index:20}.help[hidden]{display:none}.help kbd{font:500 12px 'IBM Plex Mono',monospace;background:var(--tint);color:var(--acc);padding:1px 6px;border-radius:5px;margin-right:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:20}.toast[hidden]{display:none}.toast button{color:var(--acc2);margin-left:12px;font-weight:600}
+mark{background:rgba(227,176,75,.4);color:inherit;border-radius:3px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr 1fr;gap:18px 24px}.date{grid-column:1/-1}.date strong{font-size:26px}.top,.main{grid-template-columns:1fr}.main #cal,.main #emails,.main #todos{grid-column:auto;grid-row:auto}.tl{display:none}.agenda{display:block}.card{padding:22px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}@media(max-width:520px){.wrap{padding:0 16px 40px}.search.on{width:100%;order:4}.temp{font-size:46px}header{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top" aria-label="KrewFlo"><b>KrewFlo</b><svg width="64" height="8" viewBox="0 0 224 26" aria-hidden="true"><path d="M40 16c22 0 26-10 52-10s30 14 52 14 30-14 52-14 16 6 26 8" stroke="#B94A1B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="8" cy="16" r="6" fill="#111C24"/><circle cx="24" cy="16" r="6" fill="#111C24"/><circle cx="40" cy="16" r="6" fill="#111C24"/></svg></a>
+  <div class="tools">
+    <input id="q" class="search" type="search" placeholder="Search" aria-label="Search">
+    <button class="ib" id="sb" aria-label="Search (/)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ib" id="tb" aria-label="Toggle dark mode (d)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+  </div>
+</header>
+<section class="hero" aria-label="Today">
+  <div class="date"><strong id="dl"></strong><span id="up"></span></div>
+  <figure class="hq"><span class="eyebrow">Quote</span><blockquote id="qt"></blockquote><figcaption id="qs"></figcaption></figure>
+  <div class="hq"><span class="eyebrow">Look forward to</span><b id="lt"></b><p id="lx"></p></div>
+</section>
+<p class="summary" id="sum"></p>
+
+<div class="row top">
+  <section class="card" id="news-card" aria-labelledby="nh"><div class="head"><h2 id="nh">News that matters</h2><small id="stamp"></small></div><div class="filters" id="nf"></div><ul class="news" id="nl"></ul><button class="linkbtn" id="nmore" hidden></button></section>
+  <section class="card" id="wx" aria-labelledby="wh"><div class="head"><h2 id="wh">Ojai weather</h2></div><div id="wxb"></div></section>
+</div>
+
+<div class="row main">
+  <section class="card" id="emails" aria-labelledby="eh"><div class="head"><h2 id="eh">Emails</h2><small id="closed"></small></div><div class="tabs" id="tabs" role="tablist"></div><div id="mp" role="tabpanel"></div></section>
+  <section class="card" id="todos" aria-labelledby="th"><div class="head"><h2 id="th">To-dos</h2><small id="tp"></small></div><div class="bar"><span id="pb"></span></div><ul id="tl2"></ul></section>
+  <section class="card" id="cal" aria-labelledby="ch"><div class="head"><h2 id="ch">Today</h2><small id="cs"></small></div><div id="ad" class="allday"></div><div class="tl" id="tl"></div><div class="agenda" id="ag"></div><div class="sub2" id="tom"></div><div class="sub2" id="up2"></div></section>
+</div>
+
+<details id="still"><summary>Still real? <small id="stc"></small></summary><div id="stl"></div><p style="margin:6px 0 12px"><button class="linkbtn" id="rst">Reset my keep/drop choices</button></p></details>
+<details id="fin"><summary>Finished yesterday <small id="fc"></small></summary><ul class="fin" id="fl"></ul></details>
+<footer><span id="ft"></span><button id="hb">Keyboard shortcuts</button></footer>
+</div>
+<div class="help" id="help" hidden><p style="margin:0 0 8px"><kbd>/</kbd>search</p><p style="margin:0 0 8px"><kbd>d</kbd>dark mode</p><p style="margin:0 0 8px"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>email tabs</p><p style="margin:0"><kbd>Esc</kbd>clear / close</p></div>
+<div class="toast" id="toast" hidden></div>
+
+<script id="cc-data" type="application/json">{"meta": {"date": "2026-12-01", "dateLabel": "Tuesday, December 1", "generated": "11:40 AM PST", "tz": "America/Los_Angeles", "example": false, "signalStamp": "Signal Dashboard Pack — Tue Dec 1 (snippets only)", "calendars": {"work": 10, "personal": 0, "ai": 0}, "closedEmails": 0, "gmailBase": "https://mail.google.com/mail/"}, "todos": [{"id": "mail-1a232fa00b78bc03", "text": "Reply to Brittney: AI issues", "tag": "Email", "priority": "urgent", "link": "https://mail.google.com/mail/u/1/#all/1a232fa00b78bc03"}, {"id": "cal-llc", "text": "File the KrewFlo LLC", "time": "9 AM – 9:30 AM", "tag": "Calendar", "priority": "urgent", "link": "https://bizfileonline.sos.ca.gov/"}, {"id": "cal-webinar", "text": "Pick one 2 PM webinar (two overlap)", "time": "2:00 PM", "tag": "Calendar", "priority": "today", "link": ""}, {"id": "cal-content", "text": "Content day: 5 blocks (research to scheduling)", "time": "8 AM – 6 PM", "tag": "Calendar", "priority": "today", "link": ""}, {"id": "tr-slides", "text": "Prep the Dec 7 training slides", "tag": "Training", "priority": "today", "link": ""}, {"id": "ms-login", "text": "Check the Morgan Stanley login alert", "tag": "Finance", "priority": "soon", "link": ""}, {"id": "li-archive", "text": "Download the LinkedIn data archive", "tag": "Email", "priority": "soon", "link": ""}, {"id": "sc-issues", "text": "Hand Search Console indexing issues to Pixel", "tag": "Site", "priority": "soon", "link": ""}], "emails": {"urgent": [{"id": "1a232fa00b78bc03", "subject": "AI issues", "summary": "Says AI never works right for her; it could not copy one application into another. Wants help, reply before the Dec 7 training.", "age": "today", "age_days": 0.0, "section": "1-Action", "real": true, "account": "work", "link": "https://mail.google.com/mail/u/1/#all/1a232fa00b78bc03", "from": "Brittney"}], "notUrgent": [], "waiting": [], "stillReal": [{"id": "1a225891b9013a2b", "subject": "Your full LinkedIn data archive is ready!", "summary": "Archive is ready to download.", "age": "2d ago", "age_days": 2.6, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a225891b9013a2b", "from": "LinkedIn", "why": "automated sender"}, {"id": "1a1ef6d08efd5133", "subject": "Recent Login Activity", "summary": "Login from an unsaved device. Confirm it was you.", "age": "13d ago", "age_days": 13.1, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a1ef6d08efd5133", "from": "Morgan Stanley", "why": "automated sender"}, {"id": "1a1b06e483cc5200", "subject": "Action Required: KrewFlo, confirm your business details", "summary": "Confirm KrewFlo business details.", "age": "25d ago", "age_days": 25.4, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a1b06e483cc5200", "from": "Google Business Profile", "why": "automated sender"}, {"id": "1a1ad8699ff8fef0", "subject": "Important Resident Reminder: Apartment Access, Occupancy & Pet Records", "summary": "Resident policy reminder.", "age": "25d ago", "age_days": 25.9, "section": "1-Action", "real": true, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a1ad8699ff8fef0", "from": "Artemis Midtown", "why": "no activity for 25 days"}, {"id": "1a1acb3c0433fb94", "subject": "Spreadsheet shared with you: \"go bag.xlsx\"", "summary": "Family shared a go-bag spreadsheet to edit.", "age": "26d ago", "age_days": 26.1, "section": "1-Action", "real": true, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a1acb3c0433fb94", "from": "Tonya & John", "why": "no activity for 26 days"}, {"id": "1a1ac7d34fde2138", "subject": "Verify Your Account", "summary": "Account verification needed.", "age": "26d ago", "age_days": 26.1, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a1ac7d34fde2138", "from": "Garmin", "why": "automated sender"}, {"id": "1a178167dc9441b5", "subject": "Some fixes failed for Page indexing issues on site krewflo.com", "summary": "Indexing fixes failed on krewflo.com. Hand to Pixel.", "age": "36d ago", "age_days": 36.3, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a178167dc9441b5", "from": "Google Search Console", "why": "automated sender"}, {"id": "1a1780e6e5249d64", "subject": "New reasons prevent pages from being indexed on site krewflo.com", "summary": "New indexing blocker: robots.txt.", "age": "36d ago", "age_days": 36.3, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a1780e6e5249d64", "from": "Google Search Console", "why": "automated sender"}, {"id": "1a15f7d803b69844", "subject": "CA DMV- Complete Your REAL ID Application", "summary": "REAL ID: final step is a DMV office visit.", "age": "41d ago", "age_days": 41.1, "section": "1-Action", "real": true, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a15f7d803b69844", "from": "CA DMV", "why": "no activity for 41 days"}, {"id": "1a15aaec8c8309df", "subject": "Application received: Telecommunication Operations Analyst", "summary": "Applied Oct 20. No reply yet.", "age": "41d ago", "age_days": 42.0, "section": "2-Waiting", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a15aaec8c8309df", "from": "Cedars-Sinai Careers", "why": "automated sender"}, {"id": "1a15aa9f8aa73a0e", "subject": "We received your resume", "summary": "Applied Oct 20. No reply yet.", "age": "41d ago", "age_days": 42.0, "section": "2-Waiting", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a15aa9f8aa73a0e", "from": "TicketManager", "why": "automated sender"}, {"id": "1a15aa8057e2bac7", "subject": "Application for the position of Project Coordinator", "summary": "Applied Oct 20. No reply yet.", "age": "41d ago", "age_days": 42.0, "section": "2-Waiting", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a15aa8057e2bac7", "from": "AtkinsRealis", "why": "automated sender"}, {"id": "1a15aa579d810371", "subject": "Thank you for applying to Docker", "summary": "Applied Oct 20. No reply yet.", "age": "41d ago", "age_days": 42.0, "section": "2-Waiting", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a15aa579d810371", "from": "Docker Recruiting", "why": "automated sender"}, {"id": "1a12769f78b34691", "subject": "Move Out Checklist and Balance", "summary": "Move-out checklist and balance due in December.", "age": "51d ago", "age_days": 51.9, "section": "1-Action", "real": true, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a12769f78b34691", "from": "Artemis Midtown Assistant", "why": "no activity for 51 days"}, {"id": "1a11dc58ae830c3d", "subject": "Document shared with you: \"MASTER AI Listing Checklist\"", "summary": "Family shared a listing checklist doc.", "age": "53d ago", "age_days": 53.8, "section": "1-Action", "real": true, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a11dc58ae830c3d", "from": "Tonya & John", "why": "no activity for 53 days"}, {"id": "1a0ea7e9eaf765be", "subject": "Follow-up on your application to Enterprise Implementation Specialist", "summary": "Application assessment ready.", "age": "63d ago", "age_days": 63.8, "section": "1-Action", "real": false, "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a0ea7e9eaf765be", "from": "Jobgether", "why": "automated sender"}], "heads": [{"id": "1a232e6302bb67b9", "from": "Google", "subject": "Security alert: you allowed Grok access to your Google Account", "summary": "Grok was granted access to the Google account. Fine if that was you.", "age": "today", "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a232e6302bb67b9"}, {"id": "1a2323e1315256e1", "from": "USPS Informed Delivery", "subject": "Your Daily Digest for Tue, 12/1", "summary": "2 mailpieces and 1 package arriving soon.", "age": "today", "account": "master", "link": "https://mail.google.com/mail/u/0/#all/1a2323e1315256e1"}, {"id": "1a23243a7822e130", "from": "ClickUp", "subject": "[Overdue] [Signal] Daily routine: 7:40 AM Ojai brief", "summary": "Signal brief task marked overdue in ClickUp (today's pack did arrive).", "age": "today", "account": "work", "link": "https://mail.google.com/mail/u/1/#all/1a23243a7822e130"}]}, "calendar": {"today": [{"id": "content-day-research-brainstorm-12-01-08-00", "title": "Content day: Research & brainstorm", "allDay": false, "start": "2026-12-01T08:00:00-08:00", "end": "2026-12-01T09:00:00-08:00", "date": "2026-12-01", "label": "8 AM – 9 AM", "calendar": "work", "place": "", "guests": 0, "note": "Choose 6–8 topics relevant to your audience.", "conflict": false}, {"id": "file-krewflo-llc-effective-jan-1-2027--12-01-09-00", "title": "File KrewFlo LLC (effective Jan 1, 2027)", "allDay": false, "start": "2026-12-01T09:00:00-08:00", "end": "2026-12-01T09:30:00-08:00", "date": "2026-12-01", "label": "9 AM – 9:30 AM", "calendar": "work", "place": "", "guests": 0, "note": "File Articles of Organization on bizfile Online.", "conflict": true}, {"id": "content-day-write-scripts-and-hooks-12-01-09-00", "title": "Content day: Write scripts and hooks", "allDay": false, "start": "2026-12-01T09:00:00-08:00", "end": "2026-12-01T10:30:00-08:00", "date": "2026-12-01", "label": "9 AM – 10:30 AM", "calendar": "work", "place": "", "guests": 0, "note": "", "conflict": true}, {"id": "content-day-record-content-12-01-10-30", "title": "Content day: Record content", "allDay": false, "start": "2026-12-01T10:30:00-08:00", "end": "2026-12-01T12:30:00-08:00", "date": "2026-12-01", "label": "10:30 AM – 12:30 PM", "calendar": "work", "place": "", "guests": 0, "note": "", "conflict": false}, {"id": "content-day-edit-reels-12-01-13-00", "title": "Content day: Edit Reels", "allDay": false, "start": "2026-12-01T13:00:00-08:00", "end": "2026-12-01T16:00:00-08:00", "date": "2026-12-01", "label": "1 PM – 4 PM", "calendar": "work", "place": "", "guests": 0, "note": "", "conflict": true}, {"id": "how-to-build-a-profitable-ai-marketing-a-12-01-14-00", "title": "How To Build A Profitable AI Marketing Agency In 2026", "allDay": false, "start": "2026-12-01T14:00:00-08:00", "end": "2026-12-01T15:30:00-08:00", "date": "2026-12-01", "label": "2 PM – 3:30 PM", "calendar": "work", "place": "Online", "guests": 0, "note": "Zoom webinar", "conflict": true}, {"id": "ai-marketing-agency-blueprint-12-01-14-00", "title": "AI Marketing Agency Blueprint", "allDay": false, "start": "2026-12-01T14:00:00-08:00", "end": "2026-12-01T15:00:00-08:00", "date": "2026-12-01", "label": "2 PM – 3 PM", "calendar": "work", "place": "Online", "guests": 0, "note": "Zoom webinar", "conflict": true}, {"id": "content-day-schedule-posts-12-01-16-00", "title": "Content day: Schedule posts", "allDay": false, "start": "2026-12-01T16:00:00-08:00", "end": "2026-12-01T18:00:00-08:00", "date": "2026-12-01", "label": "4 PM – 6 PM", "calendar": "work", "place": "", "guests": 0, "note": "", "conflict": false}], "tomorrow": [], "upcoming": [{"id": "lucas-museum-early-dinner-for-be-s-birth-12-06-00-00", "title": "Lucas Museum + early dinner for Be's birthday (LA)", "allDay": true, "start": null, "end": null, "date": "2026-12-06", "label": "All day", "calendar": "work", "place": "Los Angeles", "guests": 0, "note": "Exact times TBD", "day": "Sun Dec 6"}, {"id": "ai-training-with-ethan-12-07-10-00", "title": "AI Training with Ethan", "allDay": false, "start": "2026-12-07T10:00:00-08:00", "end": "2026-12-07T11:30:00-08:00", "date": "2026-12-07", "label": "10 AM – 11:30 AM", "calendar": "work", "place": "Ojai", "guests": 5, "note": "Hands-on AI training for 5 guests", "day": "Mon Dec 7"}]}, "finishedYesterday": ["Moved AI Training to Mon Dec 7 and notified guests", "Compared 3D printers (Elegoo Centauri Carbon vs Entina)", "Picked an electronics starter kit (Elegoo UNO R3 vs R4)", "Pulled the iPad recommendations with prices", "Saved Signal's daily pack"], "news": [{"category": "Ojai weather & alerts", "title": "Ojai Flood Advisory until noon. 1–4 in. of rain has already fallen, and CA-33 Wheeler Springs–Rose Valley is listed. The Flood Watch runs until 10 PM.", "so_what": "stay off CA-33 and away from low crossings this morning.", "url": "https://api.weather.gov/alerts/active?point=34.448,-119.243"}, {"category": "Ojai weather & alerts", "title": "Flash Flood Warning for SW Ventura (Oxnard, Thousand Oaks, Simi Valley) until noon, with flooded roads and stalled cars.", "so_what": "push any Oxnard or 101 trips to this afternoon or Wednesday, which will be sunny with a high of 65.", "url": "https://x.com/NWSLosAngeles/status/2127789600928153619"}, {"category": "US gov AI & tech policy", "title": "CISA alert: attackers are using AI hacking frameworks, and TYPO3 and Rejetto HFS bugs are being exploited.", "so_what": "patch internet-facing sites today.", "url": "https://x.com/CISACyber/status/2127749432837873840"}, {"category": "AI news", "title": "Cursor is now Grok Build. It's 3–10x faster, and integrations change from @Cursor to @Build on Dec 7.", "so_what": "nothing to migrate, but update your Slack and GitHub tags.", "url": "https://grok.com/news/cursor-is-now-grok-build"}, {"category": "Markets & other", "title": "The 10-year Treasury yield is back above 5%.", "so_what": "loan rates are rising again, so lock before the Dec 9 Fed meeting.", "url": "https://x.com/DeItaone/status/2127751149767823652"}], "weather": {"summary": "Ojai: rain, 64°", "alerts": [{"event": "Flood Watch", "severity": "Severe", "until": "Tue 10:00 PM PST", "text": "Flooding caused by excessive rainfall continues to be possible. Los Angeles, Ventura, and southern Santa Barbara Counties. Until 10 PM PST this evening. Excessive rainfall may result in significant and dangerous flooding"}], "forecast": [{"name": "Today", "temp": 64, "short": "Rain", "pop": 100, "wind": "5 to 10 mph"}, {"name": "Tonight", "temp": 48, "short": "Rain", "pop": 100, "wind": "5 to 10 mph"}, {"name": "Wednesday", "temp": 70, "short": "Mostly Sunny", "pop": 11, "wind": "0 to 5 mph"}, {"name": "Wednesday Night", "temp": 46, "short": "Partly Cloudy", "pop": 1, "wind": "0 to 5 mph"}, {"name": "Thursday", "temp": 67, "short": "Chance Light Rain", "pop": 51, "wind": "0 to 5 mph"}, {"name": "Thursday Night", "temp": 44, "short": "Chance Light Rain", "pop": 54, "wind": "0 to 5 mph"}], "source": "https://forecast.weather.gov/MapClick.php?lat=34.448&lon=-119.243"}, "quote": {"text": "Commit your work to the Lord, and your plans will be established.", "source": "Proverbs 16:3"}, "lookForward": {"title": "Wednesday clears up", "text": "Sunny and about 70° in Ojai Wednesday, then the Dec 6 LA museum trip with an early birthday dinner, and your hands-on AI training Mon Dec 7 at 10 AM."}, "newsCategories": ["AI news", "Most-shared reads", "US gov AI & tech policy", "Ojai weather & alerts", "Markets & other"]}</script>
+<script>
+(function(){
+var D={};try{D=JSON.parse(document.getElementById('cc-data').textContent)||{}}catch(e){}
+var M=D.meta||{},E=D.emails||{},C=D.calendar||{},W=D.weather||{};
+function A(x){return Array.isArray(x)?x:[]}function S(x){return x==null?'':String(x)}
+function esc(s){return S(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function url(u){u=S(u);return /^(https?:\/\/|#)/i.test(u)?u:''}
+function $(i){return document.getElementById(i)}
+var st={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var q='';
+function rx(){return q?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'):null}
+function hit(){if(!q)return true;var r=rx();return Array.prototype.some.call(arguments,function(x){return r.test(S(x))})}
+function hl(s){s=esc(s);if(!q)return s;var e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp('('+e+')','ig'),'<mark>$1</mark>')}
+/* time in Los Angeles */
+var tzf=new Intl.DateTimeFormat('en-US',{timeZone:M.tz||'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function laNow(){var p={};tzf.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{date:p.year+'-'+p.month+'-'+p.day,min:(+p.hour)*60+(+p.minute)}}
+function getNow(){if(M.simulateNow){var m=/^(\d+):(\d+)/.exec(M.simulateNow);if(m)return{date:M.date,min:+m[1]*60+ +m[2]}}return laNow()}
+function iso(i){var m=/T(\d\d):(\d\d)/.exec(S(i));return m?+m[1]*60+ +m[2]:null}
+function fm(m){var h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+(mm?':'+('0'+mm).slice(-2):'')+' '+ap}
+/* theme */
+function theme(t){document.documentElement.setAttribute('data-theme',t)}
+var sv=st.get('cc.theme',null);theme(sv||(matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+function toggleTheme(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';theme(n);st.set('cc.theme',n)}
+$('tb').onclick=toggleTheme;
+/* header */
+if(M.example)$('banner').innerHTML='<div class="banner">Example data: this is a demo preview with fake information.</div>';
+$('dl').textContent=S(M.dateLabel);$('up').textContent='Updated '+S(M.generated);
+/* todos */
+var TK='cc.todos.'+S(M.date);var done=st.get(TK,{});var todos=A(D.todos);
+function renderTodos(){
+  var h='';todos.forEach(function(t,i){var id=S(t.id||i);if(!hit(t.text,t.tag,t.time))return;var d=!!done[id],l=url(t.link);
+    h+='<li class="todo'+(d?' done':'')+'"><label><input type="checkbox" data-id="'+esc(id)+'"'+(d?' checked':'')+'><span class="box"></span><span class="tx"><span>'+(t.priority==='urgent'?'<i class="dot" title="Urgent"></i>':'')+hl(t.text)+'</span><span class="ti">'+hl([t.time,t.tag].filter(Boolean).join(' · '))+'</span></span></label>'+(l?'<a class="go" href="'+esc(l)+'" target="_blank" rel="noopener" aria-label="Open">↗</a>':'')+'</li>'});
+  $('tl2').innerHTML=h||'<li class="empty">'+(q?'No matches.':'Nothing on the list.')+'</li>';prog()}
+function nDone(){return todos.filter(function(t,i){return done[S(t.id||i)]}).length}
+function prog(){var n=nDone(),T=todos.length;$('tp').textContent=n+' of '+T+' done';$('pb').style.width=(T?n/T*100:0)+'%';summary()}
+$('tl2').addEventListener('change',function(e){var id=e.target.getAttribute('data-id');if(id==null)return;if(e.target.checked)done[id]=1;else delete done[id];st.set(TK,done);e.target.closest('.todo').classList.toggle('done',e.target.checked);prog()});
+/* emails */
+var TABS=[['urgent','Urgent'],['notUrgent','Not as urgent'],['waiting','Waiting'],['heads','Heads-up']];var tab=0;
+var ch=st.get('cc.mail',{});
+function lists(){var o={urgent:A(E.urgent).slice(),notUrgent:A(E.notUrgent).slice(),waiting:A(E.waiting).slice(),heads:A(E.heads).slice(),still:[]};
+  A(E.stillReal).forEach(function(e){var c=ch[S(e.id)];if(c==='drop')return;if(c==='keep'){(e.section==='2-Waiting'?o.waiting:o.notUrgent).push(e)}else o.still.push(e)});return o}
+function row(e){var l=url(e.link);return '<a href="'+esc(l||'#')+'" target="_blank" rel="noopener"><div class="top1"><b>'+hl(e.from)+'</b><span class="age">'+esc(e.age)+'</span></div><div class="sub">'+hl(e.subject)+'</div>'+(e.summary?'<div class="sum">'+hl(e.summary)+'</div>':'')+'</a>'}
+function renderMail(){var L=lists();
+  $('tabs').innerHTML=TABS.map(function(t,i){return '<button role="tab" aria-selected="'+(i===tab)+'" class="'+(i===tab?'on':'')+'" data-i="'+i+'">'+t[1]+'<em>'+L[t[0]].length+'</em></button>'}).join('');
+  var items=L[TABS[tab][0]].filter(function(e){return hit(e.from,e.subject,e.summary)});
+  $('mp').innerHTML=items.length?'<div class="mail">'+items.map(row).join('')+'</div>':'<div class="empty">'+(q?'No matches.':'Nothing here. Inbox is clear.')+'</div>';
+  var s=L.still.filter(function(e){return hit(e.from,e.subject,e.summary,e.why)});
+  $('stc').textContent=L.still.length;
+  $('stl').innerHTML=s.length?s.map(function(e){return '<div class="still"><p><a href="'+esc(url(e.link)||'#')+'" target="_blank" rel="noopener"><b>'+hl(e.from)+'</b> · '+hl(e.subject)+'</a><small>'+esc(e.age)+' · '+esc(e.why||'')+'</small></p><div class="acts"><button data-a="keep" data-id="'+esc(e.id)+'">Keep</button><button data-a="drop" data-id="'+esc(e.id)+'">Drop</button></div></div>'}).join(''):'<div class="empty">All clear.</div>';
+  $('closed').textContent=M.closedEmails?M.closedEmails+' closed automatically':'';$('closed').title='Closed when you replied, the last message is yours, it is archived, or it is labeled Done.';
+  summary()}
+function setTab(i){tab=i;renderMail()}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTab(+b.getAttribute('data-i'))});
+var tt;function toast(msg,undo){var t=$('toast');t.innerHTML=esc(msg)+(undo?'<button id="ud">Undo</button>':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},9000);if(undo)$('ud').onclick=function(){undo();t.hidden=true}}
+$('stl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.getAttribute('data-id'),a=b.getAttribute('data-a'),p=ch[id];ch[id]=a;st.set('cc.mail',ch);renderMail();
+  toast(a==='keep'?'Kept. Moved to your main list.':'Dropped for good.',function(){if(p)ch[id]=p;else delete ch[id];st.set('cc.mail',ch);renderMail()})});
+$('rst').onclick=function(){var p=ch;ch={};st.set('cc.mail',ch);renderMail();toast('Choices reset.',function(){ch=p;st.set('cc.mail',ch);renderMail()})};
+/* news */
+var cat='All',showAll=false;
+function renderNews(){var N=A(D.news);var cats=['All'].concat(A(D.newsCategories).filter(function(c){return N.some(function(n){return n.category===c})}));
+  $('stamp').textContent=S(M.signalStamp);
+  if(!N.length){$('nf').innerHTML='';$('nl').innerHTML='<li class="empty">Signal\u2019s pack hasn\u2019t arrived yet.</li>';$('nmore').hidden=true;return}
+  $('nf').innerHTML=cats.length>2?cats.map(function(c){return '<button class="'+(c===cat?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join(''):'';
+  var items=N.filter(function(n){return(cat==='All'||n.category===cat)&&hit(n.title,n.so_what,n.category)});var lim=showAll||q?items.length:5;
+  $('nl').innerHTML=items.slice(0,lim).map(function(n){var u=url(n.url);return '<li><div class="t">'+hl(n.title)+'</div>'+(n.so_what?'<div class="s">So what: '+hl(n.so_what)+'</div>':'')+'<div class="m"><span>'+esc(n.category)+'</span>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">Source ↗</a>':'')+'</div></li>'}).join('')||'<li class="empty">No matches.</li>';
+  var extra=items.length-lim;$('nmore').hidden=!(extra>0||(showAll&&items.length>5&&!q));$('nmore').textContent=showAll?'Show fewer':'Show '+extra+' more'}
+$('nf').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cat=b.getAttribute('data-c');renderNews()}});
+$('nmore').onclick=function(){showAll=!showAll;renderNews()};
+/* weather */
+function renderWx(){var f=A(W.forecast),f0=f[0]||{},h='';
+  if(f0.temp!=null)h+='<div class="temp">'+esc(f0.temp)+'°</div><div class="wx-s">'+esc(f0.short||'')+(f0.pop?' · '+esc(f0.pop)+'% rain':'')+'</div>';else h+='<div class="wx-s">'+esc(W.summary||'Forecast unavailable')+'</div>';
+  A(W.alerts).slice(0,3).forEach(function(a){h+='<div class="alert"><b>'+esc(a.event)+'</b> until '+esc(a.until)+'</div>'});
+  h+='<ul class="days">'+f.slice(1,5).map(function(p){return '<li><span>'+esc(p.name)+'</span><span>'+esc(p.short)+'</span><b>'+esc(p.temp)+'°</b></li>'}).join('')+'</ul>';
+  var u=url(W.source);if(u)h+='<a class="linkbtn" style="display:inline-block" href="'+esc(u)+'" target="_blank" rel="noopener">Full forecast ↗</a>';$('wxb').innerHTML=h}
+/* calendar */
+function renderCal(){var T=A(C.today),now=getNow(),isToday=now.date===M.date;
+  var all=T.filter(function(e){return e.allDay}),tm=T.filter(function(e){return !e.allDay&&hit(e.title,e.place,e.note)});all=all.filter(function(e){return hit(e.title)});
+  $('cs').textContent=T.length?T.length+' event'+(T.length===1?'':'s'):'';
+  $('ad').innerHTML=all.map(function(e){return esc(e.title)}).join(' · ');
+  var P=60;
+  if(!tm.length){$('tl').innerHTML='<div class="empty">'+(q?'No matches.':'Nothing scheduled today.')+'</div>';$('tl').style.display='block'}
+  else{var s0=Math.min(8*60,Math.floor(Math.min.apply(null,tm.map(function(e){return iso(e.start)}))/60)*60),e0=Math.max(19*60,Math.ceil(Math.max.apply(null,tm.map(function(e){return iso(e.end)}))/60)*60);
+    var evs=tm.map(function(e){return{e:e,s:iso(e.start),n:iso(e.end),l:0,c:1}}).sort(function(a,b){return a.s-b.s||b.n-a.n});
+    var grp=[],cur=null,end=0;evs.forEach(function(x){if(!cur||x.s>=end){cur=[];grp.push(cur);end=0}cur.push(x);end=Math.max(end,x.n)});
+    grp.forEach(function(g){var lanes=[];g.forEach(function(x){var i=0;while(lanes[i]!==undefined&&lanes[i]>x.s)i++;lanes[i]=x.n;x.l=i});g.forEach(function(x){x.c=lanes.length})});
+    var h='';for(var m=s0;m<=e0;m+=60)h+='<div class="hr" style="top:'+((m-s0)/60*P)+'px"><span>'+fm(m).replace(':00','')+'</span></div>';
+    evs.forEach(function(x){var top=(x.s-s0)/60*P,ht=Math.max(30,(x.n-x.s)/60*P-2),w=100/x.c;
+      h+='<div class="ev '+esc(x.e.calendar||'work')+(ht<42?' tight':'')+'" style="top:'+top+'px;height:'+ht+'px;left:calc('+x.l*w+'% + 6px);width:calc('+w+'% - 8px)" title="'+esc(x.e.title+' · '+x.e.label)+'"><b>'+hl(x.e.title)+'</b><small>'+esc(x.e.label)+(x.e.conflict?' · overlaps':'')+'</small></div>'});
+    if(isToday&&now.min>=s0&&now.min<=e0)h+='<div class="now" id="nowl" style="top:'+((now.min-s0)/60*P)+'px"></div>';
+    $('tl').style.display='';$('tl').style.height=((e0-s0)/60*P+8)+'px';$('tl').innerHTML=h}
+  var ag='';tm.slice().sort(function(a,b){return iso(a.start)-iso(b.start)}).forEach(function(e){var c=isToday&&now.min>=iso(e.start)&&now.min<iso(e.end);ag+='<div class="ag'+(c?' cur':'')+'"><span class="tm">'+esc(e.label.split(' – ')[0])+'</span><span><b>'+hl(e.title)+'</b><small>'+(c?'Now · ':'')+esc(e.label)+(e.place?' · '+esc(e.place):'')+(e.conflict?' · overlaps another event':'')+'</small></span></div>'});
+  $('ag').innerHTML=tm.length?ag:'';
+  function list(a,t,id){var b=A(a).filter(function(e){return hit(e.title)});$(id).innerHTML=(b.length||!q)?'<h3>'+t+'</h3>'+(b.length?'<ul>'+b.map(function(e){return '<li><span>'+esc(e.day||(e.allDay?'All day':e.label.split(' – ')[0]))+(e.day&&!e.allDay?'<br>'+esc(e.label.split(' – ')[0]):'')+'</span><span>'+hl(e.title)+(e.place?' <small style="color:var(--faint)">· '+esc(e.place)+'</small>':'')+'</span></li>'}).join('')+'</ul>':'<div class="empty" style="padding:8px 0">Nothing scheduled.</div>'):''}
+  list(C.tomorrow,'Tomorrow','tom');list(C.upcoming,'Coming up','up2')}
+function nextEvent(){var now=getNow();if(now.date!==M.date)return null;var r=null;A(C.today).forEach(function(e){if(e.allDay)return;var s=iso(e.start),n=iso(e.end);if(n>now.min&&(!r||s<r.s))r={t:e.title,s:s,live:s<=now.min}});return r}
+function summary(){var L=lists(),left=todos.length-nDone(),ne=nextEvent(),p=[];
+  p.push('<a href="#todos">'+left+' to-do'+(left===1?'':'s')+' left</a>');
+  p.push('<a href="#emails">'+L.urgent.length+' urgent email'+(L.urgent.length===1?'':'s')+'</a>');
+  p.push('<a href="#cal">'+A(C.today).length+' events today</a>');
+  if(ne){var now=getNow(),d=ne.s-now.min;p.push(ne.live?'now: '+esc(ne.t):'next: '+esc(ne.t)+' in '+(d>=60?Math.floor(d/60)+'h '+(d%60)+'m':d+' min'))}
+  $('sum').innerHTML=p.join('<i>·</i>')}
+/* lower */
+function renderLower(){var f=A(D.finishedYesterday);$('fc').textContent=f.length;$('fl').innerHTML=f.length?f.map(function(x){return '<li>'+esc(x)+'</li>'}).join(''):'<li style="color:var(--faint)">Nothing logged.</li>';
+  var qu=D.quote||{};$('qt').textContent=qu.text?'\u201C'+qu.text+'\u201D':'';$('qs').textContent=S(qu.source);var lf=D.lookForward||{};$('lt').textContent=S(lf.title);$('lx').textContent=S(lf.text);
+  $('ft').textContent='KrewFlo Command Center. Refreshed each morning. Your check-offs and choices stay in this browser.'}
+function all(){renderTodos();renderMail();renderNews();renderWx();renderCal();renderLower();summary()}
+all();
+/* search + keys */
+var qi=$('q');function setQ(v){q=v.trim();renderTodos();renderMail();renderNews();renderCal();if(q)$('still').open=true}
+qi.addEventListener('input',function(){setQ(qi.value)});
+$('sb').onclick=function(){qi.classList.toggle('on');if(qi.classList.contains('on'))qi.focus();else{qi.value='';setQ('')}};
+function openSearch(){qi.classList.add('on');qi.focus()}
+$('hb').onclick=function(){$('help').hidden=!$('help').hidden};
+document.addEventListener('keydown',function(e){var t=(e.target.tagName||'').toLowerCase();
+  if(e.key==='Escape'){if(qi.value){qi.value='';setQ('')}qi.classList.remove('on');qi.blur();$('help').hidden=true;return}
+  if(t==='input'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();openSearch()}else if(e.key==='d')toggleTheme();else if(e.key==='?')$('help').hidden=!$('help').hidden;else if(/^[1-4]$/.test(e.key))setTab(+e.key-1)});
+setInterval(function(){renderCal();summary()},60000);
+})();
+</script>
+</body>
+</html>
